@@ -1,17 +1,7 @@
-# Q2: Inheritance
+# Q3: Polymorphism
+Compile-time: the two overloaded calculateBonus methods. The compiler picks one from the arguments.
 
-    Vehicle
-    |-- Trotro
-    |-- Taxi
-    `-- IntercityBus
-        `-- VipBus
+Run-time: the overridden calculatePay() and getRole(), called from toString() and totalPayroll().
 
-## Overriding getRegistrationNumber() in Taxi
-
-    Taxi.java:20: error: getRegistrationNumber() in Taxi cannot override getRegistrationNumber() in Vehicle
-        public String getRegistrationNumber() { return "x"; }
-                      ^
-      overridden method is final
-    1 error
-
-The method is declared final in Vehicle, so no subclass may replace it.
+Each employee prints the correct role although the array is Employee[] because Java chooses an overridden
+instance method from the object's actual class at run time (dynamic dispatch), not from the variable's type.
