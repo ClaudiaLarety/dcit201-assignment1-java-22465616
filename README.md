@@ -1,7 +1,16 @@
-# Q3: Polymorphism
-Compile-time: the two overloaded calculateBonus methods. The compiler picks one from the arguments.
+# Q4: Abstraction
 
-Run-time: the overridden calculatePay() and getRole(), called from toString() and totalPayroll().
+## Trying new Notification("a", "b") in main
 
-Each employee prints the correct role although the array is Employee[] because Java chooses an overridden
-instance method from the object's actual class at run time (dynamic dispatch), not from the variable's type.
+    NotificationTest.java:5: error: Notification is abstract; cannot be instantiated
+            new Notification("a", "b");
+            ^
+    1 error
+
+An abstract class is incomplete: getChannel(), isValidRecipient() and getCost() have no bodies,
+so Java will not create an object of it.
+
+## Why an abstract class and an interface?
+Notification is an abstract class because all notifications share state (recipient, message) and code (send()).
+Schedulable is an interface because it is only a capability that some channels have (SMS and email, not push).
+A class can extend one class but still implement interfaces.
